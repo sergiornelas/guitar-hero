@@ -1,0 +1,545 @@
+:root {
+  color-scheme: dark;
+  --bg: #05060a;
+  --panel: rgba(8, 10, 22, 0.86);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #facc15;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #facc15;
+  --blue: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  /* Sin scroll, zoom ni doble toque: cada toque va directo al juego. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Botones táctiles durante la partida (pausa y power up). */
+#touch-controls[hidden],
+#btn-power[hidden] {
+  display: none;
+}
+
+#btn-pause,
+#btn-power {
+  all: unset;
+  position: fixed;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  font-weight: 900;
+}
+
+#btn-pause {
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(8, 10, 22, 0.7);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 18px;
+}
+
+/* Debajo de los 4 aros: siempre visible en la partida táctil. La barra interna (--fill) muestra
+   cuánto falta; .ready = se puede activar; .active = power up en curso. */
+#btn-power {
+  --fill: 0%;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 34px);
+  width: min(62vw, 260px);
+  height: 40px;
+  margin-inline: auto;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(103, 232, 249, 0.35) var(--fill), rgba(8, 10, 22, 0.75) var(--fill));
+  border: 1.5px solid rgba(103, 232, 249, 0.4);
+  color: rgba(236, 254, 255, 0.55);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+#btn-power.ready {
+  border-color: #67e8f9;
+  color: #ecfeff;
+  box-shadow: 0 0 22px rgba(103, 232, 249, 0.6);
+  animation: power-pulse 0.9s ease-in-out infinite alternate;
+}
+
+#btn-power.active {
+  border-color: #67e8f9;
+  color: #ecfeff;
+  background: linear-gradient(90deg, rgba(103, 232, 249, 0.7) var(--fill), rgba(8, 47, 73, 0.75) var(--fill));
+}
+
+@keyframes power-pulse {
+  to {
+    box-shadow: 0 0 36px rgba(103, 232, 249, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #btn-power {
+    animation: none;
+  }
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: 16px;
+}
+
+.screen {
+  grid-area: 1 / 1;
+  width: min(500px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.logo {
+  margin: 0 0 18px;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  font-style: italic;
+  background: linear-gradient(180deg, #fff 30%, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo span {
+  background: linear-gradient(180deg, #fde047, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.song {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.song-title {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.song-meta {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 12px;
+}
+
+.item {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.item.selected {
+  background: rgba(250, 204, 21, 0.13);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.item-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ícono de cada canción en el menú: ficha con degradado y trazo blanco con brillo. */
+.song-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--from), var(--to));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 14px color-mix(in srgb, var(--to) 35%, transparent);
+}
+
+.song-art svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+}
+
+/* Dificultades: ficha más grande y trazo más grueso, para que las caras se lean de un vistazo. */
+.diff-art {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+}
+
+.diff-art svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55));
+}
+
+.item.selected .song-art {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 18px color-mix(in srgb, var(--to) 70%, transparent);
+}
+
+.item-label {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.item-desc,
+.item-best {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.item-best {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.item-file {
+  border-style: dashed;
+}
+
+.item-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* Mejor resultado de la canción: apagadas hasta que se gane la primera estrella. */
+.item-stars {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.45;
+  white-space: nowrap;
+}
+
+.item-stars.earned {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Sin un solo error: estrellas azules. */
+.item-stars.flawless {
+  color: #60a5fa;
+  text-shadow: 0 0 6px rgba(96, 165, 250, 0.7);
+}
+
+.item-diff {
+  margin-right: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.item-back {
+  margin-top: 4px;
+  background: transparent;
+}
+
+.item-back .item-label {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.item-back.selected .item-label {
+  color: inherit;
+}
+
+.loading .item {
+  opacity: 0.4;
+  cursor: progress;
+}
+
+/* Volver funciona aunque la canción siga cargando. */
+.loading .item-back {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.status {
+  min-height: 18px;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.hint,
+.touch-hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.setting-ctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setting-ctl b {
+  min-width: 56px;
+  color: var(--text);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini,
+.toggle {
+  all: unset;
+  cursor: pointer;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 800;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.mini:active,
+.toggle:active {
+  background: rgba(250, 204, 21, 0.2);
+}
+
+/* Pantalla táctil: sin leyendas de teclado, con indicaciones para tocar. */
+.touch-hint {
+  display: none;
+}
+
+.touch .touch-hint {
+  display: block;
+}
+
+.touch .keys,
+.touch .hint,
+.touch kbd,
+.touch .desktop-only {
+  display: none;
+}
+
+.touch .mini,
+.touch .toggle {
+  min-width: 44px;
+  height: 40px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 2px 6px;
+  margin: 0 1px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom-width: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+}
+
+.keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.key.g kbd {
+  border-color: var(--green);
+  color: var(--green);
+}
+.key.r kbd {
+  border-color: var(--red);
+  color: var(--red);
+}
+.key.y kbd {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+.key.b kbd {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.key.power kbd {
+  border-color: #67e8f9;
+  color: #67e8f9;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stars {
+  font-size: 34px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.final-score {
+  margin: 4px 0;
+  font-size: 44px;
+  font-weight: 900;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  color: #111;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.badge[hidden] {
+  display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+}
+
+.stats span {
+  color: var(--muted);
+}
