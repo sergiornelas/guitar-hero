@@ -1,126 +1,128 @@
 # Slop Hero
 
-Juego de ritmo de guitarra para el navegador, hecho con **TypeScript**, **Canvas 2D** y **Web Audio API**, sin frameworks ni motores de juego.
+A browser-based guitar rhythm game built with **TypeScript**, **Canvas 2D** and the **Web Audio API**, with no frameworks or game engines.
 
-Las notas bajan por una autopista de neón y tienes que pisar los trastes y rasguear justo cuando cruzan la línea de golpe. Casi toda la música se **sintetiza en tiempo real dentro del navegador**, y también puedes **cargar tu propio MP3**: el juego lo analiza y genera los charts de forma automática.
+**▶ Play now: [slop-hero-juego.netlify.app](https://slop-hero-juego.netlify.app/)** (desktop and mobile)
 
-## Características
+Notes scroll down a neon highway, and you have to fret and strum right as they cross the strike line. Almost all of the music is **synthesized in real time in the browser**, and you can also **load your own MP3**: the game analyzes it and generates the charts automatically.
 
-### Jugabilidad
-- **4 carriles** (verde, rojo, amarillo y azul) con notas simples, **acordes**, **sostenidos** y **notas blancas** (hammer-on / pull-off) que se tocan solo con los trastes.
-- **3 dificultades**: Fácil (3 trastes, ritmo tranquilo), Medio (4 trastes y acordes) y Difícil (ráfagas rápidas y más acordes).
-- **Juicio de precisión**: *Perfecto* (±45 ms), *Bien* (±130 ms) o *Fallo*, con un pequeño margen para rasguear un instante antes de terminar de pisar un acorde.
-- **Multiplicador por racha**: x2, x3 y x4 a los 10, 20 y 30 aciertos seguidos.
-- **Frases estrella y power up**: cada frase estrella completada llena un cuarto del medidor. Desde la mitad puedes activarlo y duplicar el multiplicador (hasta **x8**) durante 8 compases.
-- **Medidor de rock**: los aciertos lo suben y los fallos lo bajan. Si llega a cero, el público te saca del escenario.
-- **Resultados de 0 a 5 estrellas** según la precisión, y **récords por canción y dificultad** guardados en `localStorage`.
+## Features
+
+### Gameplay
+- **4 lanes** (green, red, yellow and blue) with single notes, **chords**, **sustains** and **white notes** (hammer-ons / pull-offs) that can be played with the frets alone.
+- **3 difficulty levels**: Easy (3 frets, relaxed pace), Medium (4 frets and chords) and Hard (fast bursts and more chords).
+- **Timing judgment**: *Perfect* (±45 ms), *Good* (±130 ms) or *Miss*, with a small grace window for strumming just before you finish fretting a chord.
+- **Streak multiplier**: x2, x3 and x4 at 10, 20 and 30 notes in a row.
+- **Star phrases and power-up**: each completed star phrase fills a quarter of the meter. Once it is half full you can activate it to double your multiplier (up to **x8**) for 8 bars.
+- **Rock meter**: hits raise it and misses lower it. If it reaches zero, the crowd boos you off the stage.
+- **0 to 5 star results** based on accuracy, and **high scores per song and difficulty** saved in `localStorage`.
 
 ### Audio
-- **Música sintetizada** con motores propios por género: rock, electrónica, jazz, orquesta y flamenco.
-- **Análisis automático de MP3** en un Web Worker: espectrograma (FFT), detección de tempo por autocorrelación, seguimiento del pulso y detección de golpes. Con eso genera charts para las tres dificultades, con carriles que siguen el contorno melódico. El archivo se procesa en tu navegador y no se sube a ningún lado.
-- **Locutor por voz** en español (Web Speech API), que celebra las rachas y el power up y te anima cuando te recuperas.
-- **Público sintetizado** que abuchea cuando el medidor de rock está en peligro o fallas varias notas seguidas.
-- **Efectos de sonido** pre-renderizados con `OfflineAudioContext`.
+- **Synthesized music** with custom engines for each genre: rock, electronic, jazz, orchestral and flamenco.
+- **Automatic MP3 analysis** in a Web Worker: spectrogram (FFT), tempo detection via autocorrelation, beat tracking and onset detection. From that it builds charts for all three difficulties, with lanes that follow the melodic contour. The file is processed in your browser and never uploaded anywhere.
+- **Voice announcer** in Spanish (Web Speech API) that celebrates streaks and power-ups and cheers you on when you recover.
+- **Synthesized crowd** that boos when your rock meter is in danger or you miss several notes in a row.
+- **Sound effects** pre-rendered with `OfflineAudioContext`.
 
-### Visual
-- Escenario de **neón** con reflectores que se encienden con las rachas altas.
-- **Tormenta y relámpagos** sincronizados con el pulso de la canción.
-- **Partículas** y chispas en los aciertos y sostenidos, y un HUD con puntuación, racha, multiplicador y medidores.
+### Visuals
+- A **neon** stage with spotlights that light up on long streaks.
+- **Storm and lightning** synced to the song's beat.
+- **Particles** and sparks on hits and sustains, plus a HUD with score, streak, multiplier and meters.
 
-### Plataformas
-- **Escritorio**: teclado, con rasgueo opcional desde el scroll del **Magic Mouse, el trackpad o la rueda del ratón**.
-- **Móvil**: controles táctiles (tocar los carriles, botones de pausa y power up).
+### Platforms
+- **Desktop**: keyboard, with optional strumming by scrolling on a **Magic Mouse, trackpad or mouse wheel**.
+- **Mobile**: also available on phones and tablets, with touch controls (tap the lanes, plus pause and power-up buttons).
 
-## Canciones incluidas
+## Included songs
 
-| Canción | Estilo |
+| Song | Style |
 | --- | --- |
-| Pista de práctica | Rock sintético original |
-| Polka del Rancho | Norteño sintético original |
-| Relámpago de Neón | Speed metal sintético original |
-| Martillo de Acero | Thrash metal sintético original |
-| Furia Volcánica | Metal extremo sintético original (la más difícil) |
-| Cartucho Turbo | Chiptune de 8 bits original |
-| Fiebre de Clavinet | Funk sintético original |
-| Ecuación Imposible | Math rock sintético original |
-| Claro de Luna | Beethoven, arreglo sintético |
-| La Tormenta | Vivaldi, *El Verano*, arreglo sintético |
-| Duende del Tablao | Rumba flamenca sintética original |
-| Swing de Medianoche | Big band sintética original |
-| Pulso Subterráneo | Drum & bass sintético original |
-| Canon en Re | Pachelbel, arreglo sintético |
-| Corrido | Corrido generado con IA (MP3, charts automáticos) |
-| Basura Digital | Alterfónico generado con IA (MP3, charts automáticos) |
+| Pista de práctica | Original synth rock (practice track) |
+| Polka del Rancho | Original synth norteño |
+| Relámpago de Neón | Original synth speed metal |
+| Martillo de Acero | Original synth thrash metal |
+| Furia Volcánica | Original synth extreme metal (the hardest) |
+| Cartucho Turbo | Original 8-bit chiptune |
+| Fiebre de Clavinet | Original synth funk |
+| Ecuación Imposible | Original synth math rock |
+| Claro de Luna | Beethoven's *Moonlight Sonata*, synth arrangement |
+| La Tormenta | Vivaldi's *Summer*, synth arrangement |
+| Duende del Tablao | Original synth flamenco rumba |
+| Swing de Medianoche | Original synth big band |
+| Pulso Subterráneo | Original synth drum & bass |
+| Canon en Re | Pachelbel's *Canon in D*, synth arrangement |
+| Corrido | AI-generated corrido (MP3, automatic charts) |
+| Basura Digital | AI-generated alt track (MP3, automatic charts) |
 
-Además, con **"Cargar tu MP3…"** puedes jugar cualquier archivo de audio (`.mp3`, `.m4a`, `.ogg`, `.wav`).
+You can also play any audio file (`.mp3`, `.m4a`, `.ogg`, `.wav`) with **"Cargar tu MP3…"** (Load your MP3).
 
-## Controles
+## Controls
 
-| Acción | Teclado | Alternativa |
+| Action | Keyboard | Alternative |
 | --- | --- | --- |
-| Trastes (verde, rojo, amarillo, azul) | `J` `K` `L` `Ñ` (`;`) | `1` `2` `3` `4` |
-| Rasguear | `Espacio` | Deslizar en el Magic Mouse o trackpad, o girar la rueda |
-| Activar power up | `Shift` | Botón ⚡ POWER (táctil) |
-| Pausa | `Esc`, `P` o `Enter` | Botón ⏸ (táctil) |
-| Información de depuración | `` ` `` | |
+| Frets (green, red, yellow, blue) | `J` `K` `L` `;` (`Ñ` on Spanish keyboards) | `1` `2` `3` `4` |
+| Strum | `Space` | Swipe on a Magic Mouse or trackpad, or turn the mouse wheel |
+| Activate power-up | `Shift` | ⚡ POWER button (touch) |
+| Pause | `Esc`, `P` or `Enter` | ⏸ button (touch) |
+| Debug info | `` ` `` | |
 
-Desde el menú se puede **desactivar el rasgueo**: así basta con tocar el traste en el momento justo, como en la pantalla táctil. También se puede activar o desactivar la voz del locutor.
+From the menu you can **turn strumming off**, so you only need to hit the fret at the right moment, just like on a touchscreen. You can also turn the announcer's voice on or off.
 
-## Requisitos
+## Requirements
 
-- [Node.js](https://nodejs.org/) 18 o superior
-- Un navegador moderno con soporte de Web Audio API (Chrome, Edge, Firefox o Safari)
+- [Node.js](https://nodejs.org/) 18 or later
+- A modern browser with Web Audio API support (Chrome, Edge, Firefox or Safari)
 
-## Instalación y uso
+## Installation and usage
 
 ```bash
-# Instalar dependencias
+# Install dependencies
 npm install
 
-# Servidor de desarrollo con recarga en caliente
+# Development server with hot reload
 npm run dev
 
-# Verificar tipos
+# Type check
 npm run typecheck
 
-# Build de producción en dist/
+# Production build into dist/
 npm run build
 
-# Previsualizar el build
+# Preview the build
 npm run preview
 ```
 
-El build usa rutas relativas (`base: './'`), así que `dist/` funciona servido desde cualquier carpeta o URL, por ejemplo en Netlify o GitHub Pages.
+The build uses relative paths (`base: './'`), so `dist/` works when served from any folder or URL, for example on Netlify or GitHub Pages.
 
-### MP3 locales
+### Local MP3s
 
-Los archivos de `public/songs/` solo se cargan en desarrollo (`npm run dev`) y **nunca se copian al build publicado**. Sirven para probar canciones propias sin distribuirlas.
+Files in `public/songs/` are only loaded in development (`npm run dev`) and are **never copied into the published build**. They are there for testing your own songs without distributing them.
 
-## Estructura del proyecto
+## Project structure
 
 ```
 src/
-├── main.ts            # Bucle principal, estados del juego y entrada
-├── config.ts          # Carriles, teclas, ventanas de juicio y dificultades
-├── storage.ts         # Récords y preferencias en localStorage
-├── analysis/          # Análisis de audio y generación de charts (Web Worker)
-├── audio/             # Reloj de audio, efectos, público, voz y sintetizadores por género
-├── game/              # Juez de notas, puntuación y locutor
-├── input/             # Teclado, rasgueo con scroll y zonas táctiles
-├── render/            # Autopista, HUD, neón, partículas, tormenta y relámpagos
-├── song/              # Tipos de canción y generación de charts
-├── songs/             # Canciones compuestas en código y canciones MP3
-├── ui/                # Menús, overlay e iconos
-└── assets/songs/      # MP3 que se incluyen en el build
+├── main.ts            # Main loop, game states and input
+├── config.ts          # Lanes, keys, timing windows and difficulty levels
+├── storage.ts         # High scores and settings in localStorage
+├── analysis/          # Audio analysis and chart generation (Web Worker)
+├── audio/             # Audio clock, sound effects, crowd, voice and genre synthesizers
+├── game/              # Note judge, scoring and announcer
+├── input/             # Keyboard, scroll strumming and touch zones
+├── render/            # Highway, HUD, neon, particles, storm and lightning
+├── song/              # Song types and chart generation
+├── songs/             # Songs composed in code and MP3 songs
+├── ui/                # Menus, overlay and icons
+└── assets/songs/      # MP3s included in the build
 ```
 
-### Agregar una canción
+### Adding a song
 
-1. Crea un archivo en `src/songs/`: una composición sintetizada (ver `rockPractice.ts`) o un MP3 con `defineMp3Song` (ver `src/songs/index.ts`).
-2. Añádela a la lista `SONGS` en `src/songs/index.ts`.
+1. Create a file in `src/songs/`: either a synthesized composition (see `rockPractice.ts`) or an MP3 with `defineMp3Song` (see `src/songs/index.ts`).
+2. Add it to the `SONGS` list in `src/songs/index.ts`.
 
-## Tecnologías
+## Tech stack
 
 - [TypeScript](https://www.typescriptlang.org/) 5.8
 - [Vite](https://vitejs.dev/) 6
-- Canvas 2D, Web Audio API, Web Workers y Web Speech API
+- Canvas 2D, Web Audio API, Web Workers and Web Speech API

@@ -48,18 +48,18 @@ const basuraDigital = defineMp3Song({
 });
 
 /**
- * MP3 comerciales de public/songs/: solo en desarrollo local. En el build publicado esta rama se
- * elimina y public/ no se copia.
+ * MP3 propios de public/songs/: solo en desarrollo local. En el build publicado esta rama se
+ * elimina y public/ no se copia. Los .mp3 de public/songs/ están en .gitignore.
  */
 const localMp3s: SongEntry[] = import.meta.env.DEV
   ? [
-      defineMp3Song({
-        id: 'demonheart',
-        title: 'Demonheart',
-        subtitle: 'Luca Turilli · tu MP3 · charts automáticos',
-        url: '/songs/demonheart.mp3',
-        duration: 308.7,
-      }),
+      // defineMp3Song({
+      //   id: 'mi-cancion',
+      //   title: 'Mi canción',
+      //   subtitle: 'Tu MP3 · charts automáticos',
+      //   url: '/songs/mi-cancion.mp3',
+      //   duration: 200,
+      // }),
     ]
   : [];
 

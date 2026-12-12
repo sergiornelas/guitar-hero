@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.netlify/
+.DS_Store
+
+# MP3 locales para desarrollo: nunca se suben al repositorio.
+public/songs/*.mp3

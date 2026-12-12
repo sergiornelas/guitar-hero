@@ -17,9 +17,6 @@ const ACCORDION = svg(
   '<rect x="3" y="6" width="5" height="12" rx="1.2"/><rect x="16" y="6" width="5" height="12" rx="1.2"/><path d="M8 7h8M8 17h8M10 7l-2 2.5L10 12l-2 2.5L10 17M14 7l2 2.5L14 12l2 2.5L14 17"/><path d="M5.5 9v0M5.5 12v0M5.5 15v0M18.5 9v0M18.5 12v0M18.5 15v0"/>',
 );
 const BOLT = svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>');
-const HORNED_HEART = svg(
-  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.6 6.6L6 2.8M16.4 6.6L18 2.8"/>',
-);
 const HAMMER = svg('<path d="M14.5 3.5l6 6-3 3-6-6z"/><path d="M13 8l-9.5 9.5a1.5 1.5 0 0 0 2.1 2.1L15 11"/>');
 const VOLCANO = svg(
   '<path d="M2 21h20l-6.5-11h-7z"/><path d="M8.5 10l1.5 2 2-1.5 2 1.5 1.5-2"/><path d="M12 7V4M9 6.5L7.5 4M15 6.5L16.5 4"/>',
@@ -61,7 +58,6 @@ const ART: Readonly<Record<string, SongArt>> = {
   'swing-medianoche': { svg: SAX, from: '#1e1b4b', to: '#ca8a04' },
   'pulso-subterraneo': { svg: WAVES, from: '#052e16', to: '#22c55e' },
   'canon-pachelbel': { svg: HARP, from: '#78350f', to: '#a78bfa' },
-  demonheart: { svg: HORNED_HEART, from: '#7c3aed', to: '#9f1239' },
   'basura-digital': { svg: TRASH, from: '#4d7c0f', to: '#d946ef' },
   corrido: { svg: HAT, from: '#92400e', to: '#eab308' },
   file: { svg: NOTE_PLUS, from: '#334155', to: '#64748b' },
