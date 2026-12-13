@@ -6,13 +6,13 @@ A browser-based guitar rhythm game built with **TypeScript**, **Canvas 2D** and 
 
 Notes scroll down a neon highway, and you have to fret and strum right as they cross the strike line. Almost all of the music is **synthesized in real time in the browser**, and you can also **load your own MP3**: the game analyzes it and generates the charts automatically.
 
-<img width="1081" height="921" alt="image" src="https://github.com/user-attachments/assets/fae80713-be67-4f2e-b551-55e0f3fb0b2b" />
-<br>
+<p align="center">
+  <img width="1081" height="921" alt="Gameplay: colored notes scrolling down a neon highway toward four fret targets, with score, combo, x2 multiplier, power meter and rock meter" src="https://github.com/user-attachments/assets/fae80713-be67-4f2e-b551-55e0f3fb0b2b" />
+</p>
 <br>
 <p align="center">
-  <img width="688" height="697" alt="image" src="https://github.com/user-attachments/assets/ff5048a8-a579-464d-81a0-ac1cc4f09ca9" />
+  <img width="688" height="697" alt="Song selection menu listing the included songs with their style, BPM, length and star ratings" src="https://github.com/user-attachments/assets/ff5048a8-a579-464d-81a0-ac1cc4f09ca9" />
 </p>
-
 
 ## Features
 
